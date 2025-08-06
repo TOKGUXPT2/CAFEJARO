@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registro CaféJaro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #d3b78f;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #coffee-beans-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      overflow: visible;
+      z-index: 1;
+      user-select: none;
+    }
+
+    .coffee-bean {
+      position: absolute;
+      font-size: 25px;
+      cursor: pointer;
+      user-select: none;
+      pointer-events: auto;
+      filter: drop-shadow(1px 1px 1px #5a3a2a);
+      animation: floatAround 8s ease-in-out infinite;
+      will-change: transform;
+      transition: transform 0.3s ease;
+    }
+
+    @keyframes floatAround {
+      0%, 100% {
+        transform: translate(0, 0);
+      }
+      25% {
+        transform: translate(5px, -5px);
+      }
+      50% {
+        transform: translate(-5px, 5px);
+      }
+      75% {
+        transform: translate(5px, 5px);
+      }
+    }
+
+    .mini-coffee-bean {
+      position: fixed;
+      font-size: 12px;
+      pointer-events: none;
+      user-select: none;
+      filter: drop-shadow(0.5px 0.5px 0.3px #5a3a2a);
+      animation: fallDown 1.5s forwards ease-in;
+      will-change: transform, opacity;
+      opacity: 1;
+    }
+
+    @keyframes fallDown {
+      to {
+        transform: translateY(80vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .container {
+      max-width: 400px;
+      width: 100%;
+      padding: 40px 20px;
+      text-align: center;
+      background-color: #d3b78f;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      border-radius: 12px;
+    }
+
+    .logo img {
+      width: 80px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: #6b2b2b;
+      font-size: 24px;
+      margin-bottom: 15px;
+    }
+
+    .mensaje {
+      background-color: #6b2b2b;
+      color: white;
+      padding: 10px 15px;
+      border-radius: 12px;
+      font-size: 14px;
+      margin: 20px 0;
+    }
+
+    form {
+      max-width: 400px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .icono-texto {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #000;
+      font-weight: 600;
+      font-size: 14px;
+      min-width: 110px;
+      justify-content: flex-start;
+    }
+
+    .icono-img {
+      width: 50px;
+      height: 30px;
+      object-fit: contain;
+    }
+
+    .form-row input {
+      border: 2px solid #6b2b2b;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 14px;
+      width: calc(100% - 130px);
+      outline: none;
+      background-color: #f5e8d3;
+      box-sizing: border-box;
+    }
+
+    .boton {
+      background-color: #9a946a;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      margin-top: 10px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .boton:hover {
+      background-color: #857f5a;
+    }
+
+    .boton.regresar {
+      background-color: #6b2b2b;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="coffee-beans-background"></div>
+
+  <div class="container">
+    <div class="logo">
+      <img src="/img/LOGOCAFE.jpg" alt="Logo CaféJaro" />
+    </div>
+
+    <h1>¿Eres amante del café? 🫘</h1>
+
+    <div class="mensaje">
+      Deja tus datos para recibir ofertas exclusivas<br />y noticias de nuestros cafés
+    </div>
+
+    <form>
+
+      <!-- Nombre -->
+      <div class="form-row">
+        <div class="icono-texto">
+          <img src="/img/user red.png" alt="Usuario" class="icono-img" />
+          <span>Tu nombre</span>
+        </div>
+        <input type="text" placeholder="Tu nombre" required />
+      </div>
+
+      <!-- Correo -->
+      <div class="form-row">
+        <div class="icono-texto">
+          <img src="/img/ICONO CORREO ROJO.png" alt="Correo" class="icono-img" />
+          <span>Correo</span>
+        </div>
+        <input type="email" placeholder="Correo" required />
+      </div>
+
+      <!-- Teléfono -->
+      <div class="form-row">
+        <div class="icono-texto">
+          <img src="/img/Wht´s rojo.png" alt="WhatsApp" class="icono-img" />
+          <span>Teléfono</span>
+        </div>
+        <input type="tel" placeholder="Teléfono" required />
+      </div>
+
+      <!-- Botón que redirige a error.html -->
+      <a href="error.html" class="boton">¡UNIRME AHORA!</a>
+
+      <!-- Botón para regresar -->
+      <a href="index.html" class="boton regresar">← REGRESAR</a>
+    </form>
+  </div>
+
+<script>
+  const background = document.getElementById('coffee-beans-background');
+  const beanEmoji = "🫘";
+  const miniBeanCount = 12;
+
+  function createCoffeeBean() {
+    const bean = document.createElement('div');
+    bean.className = 'coffee-bean';
+    bean.textContent = beanEmoji;
+
+    const x = Math.random() * (window.innerWidth - 30);
+    const y = Math.random() * (window.innerHeight - 30);
+    bean.style.left = `${x}px`;
+    bean.style.top = `${y}px`;
+
+    const duration = 6 + Math.random() * 6;
+    const delay = Math.random() * duration;
+    bean.style.animationDuration = `${duration}s`;
+    bean.style.animationDelay = `${delay}s`;
+
+    bean.addEventListener('click', (e) => {
+      e.stopPropagation();
+      explodeBeans(bean);
+    });
+
+    background.appendChild(bean);
+  }
+
+  const initialBeans = 30;
+  for(let i = 0; i < initialBeans; i++) {
+    createCoffeeBean();
+  }
+
+  function explodeBeans(bean) {
+    const rect = bean.getBoundingClientRect();
+
+    bean.style.transition = 'transform 0.3s ease, opacity 0.3s ease';
+    bean.style.transform = 'scale(2) rotate(20deg)';
+    bean.style.opacity = '0';
+
+    setTimeout(() => {
+      bean.remove();
+    }, 300);
+
+    for(let i = 0; i < miniBeanCount; i++) {
+      const mini = document.createElement('div');
+      mini.className = 'mini-coffee-bean';
+      mini.textContent = beanEmoji;
+
+      mini.style.left = `${rect.left + rect.width / 2}px`;
+      mini.style.top = `${rect.top + rect.height / 2}px`;
+
+      const animDelay = Math.random() * 0.3;
+      mini.style.animationDelay = `${animDelay}s`;
+
+      background.appendChild(mini);
+
+      mini.animate([
+        { transform: 'translateX(0) translateY(0) rotate(0deg)', opacity: 1 },
+        { transform: `translateX(${(Math.random() * 100 - 50)}px) translateY(80vh) rotate(${Math.random()*720}deg)`, opacity: 0 }
+      ], {
+        duration: 1500 + Math.random() * 500,
+        easing: 'ease-in',
+        fill: 'forwards',
+        delay: animDelay * 1000
+      });
+
+      setTimeout(() => {
+        mini.remove();
+      }, 2000);
+    }
+  }
+
+  setInterval(() => {
+    createCoffeeBean();
+  }, 4000);
+</script>
+
+</body>
+</html>

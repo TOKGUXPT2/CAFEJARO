@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CaféBaro</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.10.2/lottie.min.js"></script>
+</head>
+
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="logo-central">
+      <a href="index.html">
+        <img src="/img/LOGOCAFE.jpg" alt="Logo CaféBaro" />
+      </a>
+    </div>
+    <a href="Registro.html" class="boton-derecho">
+      <img src="/img/Café rojo.png" alt="Ir a otra página" />
+    </a>
+  </div>
+
+  <!-- Menú y búsqueda -->
+  <div class="menu-search-container">
+    <div class="menu-toggle">
+      <div class="hamburger" onclick="toggleMenu()">☰</div>
+      <div id="menuContent" class="menu-content">
+        <a href="#">Catálogo</a>
+        <a href="#" id="linkOfertas">Ofertas</a>
+        <a href="#" id="linkDescuentos">Descuentos</a>
+        <a href="#" id="linkPaquetes">Paquetes Especiales</a>
+        <a href="#" id="linkMes">Ofertas del Mes</a>
+      </div>
+    </div>
+
+    <div class="search-input-wrapper">
+      <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <line x1="16.5" y1="16.5" x2="21" y2="21" />
+      </svg>
+      <input type="text" placeholder="Buscar" />
+    </div>
+  </div>
+
+  <!-- Banner -->
+  <div class="banner">
+    <div class="banner-imagen">
+      <img src="/img/grano_cafe.jpg" alt="Grano de café" />
+    </div>
+    <div class="banner-texto">
+      <p>Café en grano de origen, sabor sin comparación</p>
+      <button onclick="window.location.href='Productos.html'">Ordenar ahora</button>
+      <div class="social-icons">
+        <a href="https://www.instagram.com" class="icon-instagram" target="_blank">
+          <!-- Instagram SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="28" fill="#9a946a" viewBox="0 0 24 24"><path d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm0 2h10c1.654 0 3 1.346 3 3v10c0 1.654-1.346 3-3 3H7c-1.654 0-3-1.346-3-3V7c0-1.654 1.346-3 3-3zm5 2a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6zm4.5-.5a1 1 0 110 2 1 1 0 010-2z"/></svg>
+        </a>
+        <a href="https://wa.me/" class="icon-whatsapp" target="_blank">
+          <!-- WhatsApp SVG -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="28" fill="#9a946a" viewBox="0 0 24 24"><path d="M20.52 3.48A11.837 11.837 0 0012 0C5.373 0 0 5.373 0 12a11.9 11.9 0 001.669 6.008L0 24l6.232-1.652A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12 0-3.208-1.257-6.22-3.48-8.52z"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Catálogo -->
+  <h1 style="text-align:center; color: #654321;">Catálogo</h1>
+
+  <!-- Producto 1 -->
+  <div style="display: flex; align-items: center; background-color: #800020; color: white; border-radius: 20px; max-width: 600px; margin: 20px auto; padding: 10px; gap: 20px; cursor:pointer;" onclick="window.location.href='Molido.html'">
+    <img src="/img/cafe sobre.jpg" alt="Café molido" style="width: 250px; border-radius: 20px;">
+    <div>
+      <p style="margin:0; font-size:1.3rem;">Café molido</p>
+      <p style="margin:0;">Bolsas de 1kg / 500g</p>
+      <p style="margin:0;">Artesanal y envasado fresco</p>
+    </div>
+  </div>
+
+  <!-- Producto 2 -->
+  <div style="display: flex; align-items: center; background-color: #800020; color: white; border-radius: 20px; max-width: 600px; margin: 20px auto; padding: 10px; gap: 20px; cursor:pointer;" onclick="window.location.href='Grano.html'">
+    <img src="/img/grano_cafe.jpg" alt="Café grano" style="width: 250px; border-radius: 20px;">
+    <div>
+      <p style="margin:0; font-size:1.3rem;">Café en grano</p>
+      <p style="margin:0;">Bolsas de 1kg / 500g</p>
+      <p style="margin:0;">Tueste medio y aroma intenso</p>
+    </div>
+  </div>
+  
+<!-- ¿Quiénes somos? -->
+<div style="
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  background-color: #dcbf9f;
+  padding: 10px;
+  max-width: 1000px;
+  margin: auto;
+  flex-wrap: wrap;
+  border-radius: 20px;
+">
+
+  <!-- TEXTO -->
+  <div style="flex: 1; min-width: 260px; padding: 5px; background-color: #800020; color: white; border-radius: 10px;">
+    <h2 style="font-size: 1.4rem; margin-bottom: 8px;">¿Quiénes somos?</h2>
+    <p style="font-size: 0.9rem; line-height: 1.4; margin: 0;">
+      Somos Cafejaro, una empresa comprometida con la calidad y el sabor auténtico del café en grano.
+      Nacimos en Comapa, Veracruz, una región cafetalera por excelencia, donde cultivamos y seleccionamos cuidadosamente nuestro café para llevar a cada taza el orgullo y la tradición de nuestra tierra.
+      Valoramos y apostamos por un café que conserve sus raíces, desde el campo hasta tu paladar.
+    </p>
+  </div>
+
+  <!-- DIVISOR SOLO PARA PC -->
+  <div class="linea-divisora" style="
+    width: 3px;
+    height: 130px;
+    background-color: #e6d3a3;
+    margin: 0 10px;
+  "></div>
+
+  <!-- IMAGEN -->
+  <div class="imagen-cafe" style="flex: 1; min-width: 260px; padding: 0;">
+    <img src="/img/taza de cafe.jpg" alt="Taza de café"
+         style="width: 100%; max-width: 220px; border-radius: 15px; object-fit: cover; display: block; margin: 0 auto;">
+  </div>
+</div>
+
+<!-- CSS Responsive -->
+<style>
+  @media (max-width: 768px) {
+    .linea-divisora {
+      display: none !important;
+    }
+
+    div[style*="display: flex;"] {
+      flex-direction: column !important;
+      text-align: center;
+      padding: 5px !important;
+    }
+
+    .imagen-cafe img {
+      max-width: 200px !important;
+      margin-top: 15px !important;  /* ← separación más cómoda */
+    }
+  }
+</style>
+
+
+  <!-- CONTENEDOR RESPONSIVE -->
+<div style="display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1rem; max-width: 300px; margin: auto;">
+  
+  <!-- IMAGEN VERTICAL -->
+  <img src="/img/VERDE.jpg" alt="Historia del café" style="width: 100%; max-width: 300px; aspect-ratio: 3/4; border-radius: 20px; object-fit: cover;">
+
+  <!-- TEXTO -->
+  <div style="text-align: justify; color: #7b1e1e; font-family: 'Roboto', sans-serif;">
+    <h2 style="margin-top: 0; color: #7b1e1e;">Nuestra historia</h2>
+    <p>
+      En las faldas de la Sierra de Santa Marta, en la región de Comapa, Veracruz, donde la neblina acaricia los cafetales y el sol se filtra entre las hojas de café, nace la historia del Café "Bruma de Montaña."
+      La vida en Comapa no era fácil. Los caminos eran empinados y la cosecha demandaba esfuerzo y dedicación. Cafejaro con su aroma intenso y su sabor único, empezó a ganar fama en la región. La gente acudía a su casa, no solo para comprar café, sino para escuchar sus historias, para disfrutar de su hospitalidad y para sentir la magia de Comapa.
+    </p>
+  </div>
+
+</div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer style="text-align: center; padding: 20px; background-color: #2c1b14; color: white;">
+    <div id="footerLottie" class="lottie-icon"></div>
+    <p>
+      SOBRE NOSOTROS | 
+      <a href="Error.html" style="color:white; text-decoration:none;">Términos y condiciones</a> | 
+      <a href="https://wa.me/" target="_blank" style="color:white; text-decoration:none;">Citas</a> | 
+      <a href="https://wa.me/" target="_blank" style="color:white; text-decoration:none;">Contactenos</a> | 
+      <a href="https://wa.me/" target="_blank" style="color:white; text-decoration:none;">Número de atención</a>
+    </p>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    const loadLottie = (id, path) => {
+      lottie.loadAnimation({
+        container: document.getElementById(id),
+        renderer: 'svg',
+        loop: true,
+        autoplay: true,
+        path: path
+      });
+    };
+
+    loadLottie("historiaLottie", "https://lottie.host/farm.json");
+    loadLottie("footerLottie", "https://lottie.host/footer-cafe.json");
+
+    function toggleMenu() {
+      const menu = document.getElementById("menuContent");
+      menu.style.display = menu.style.display === "block" ? "none" : "block";
+    }
+
+    window.addEventListener("click", function (e) {
+      if (!e.target.matches('.hamburger')) {
+        const menu = document.getElementById("menuContent");
+        if (menu && menu.style.display === "block") {
+          menu.style.display = "none";
+        }
+      }
+    });
+
+    // Enlaces menú
+    document.querySelectorAll('.menu-content a').forEach(link => {
+      if(link.textContent === "Descuentos" || link.textContent === "Paquetes Especiales" || link.textContent === "Ofertas del Mes"){
+        link.href = "Productos.html";
+      }
+      if(link.textContent === "Ofertas"){
+        link.href = "Ofertas.html";
+      }
+      if(link.textContent === "Catálogo"){
+        link.href = "#"; // Sin enlace
+      }
+    });
+
+    // Enlaces productos
+    document.querySelectorAll('div[style*="background-color: #800020"]').forEach(div => {
+      if(div.textContent.includes("Café molido")){
+        div.style.cursor = "pointer";
+        div.onclick = () => window.location.href = "Molido.html";
+      }
+      if(div.textContent.includes("Café en grano")){
+        div.style.cursor = "pointer";
+        div.onclick = () => window.location.href = "Grano.html";
+      }
+    });
+
+    // Iconos sociales
+    document.querySelector(".icon-instagram").href = "https://www.instagram.com";
+
+  </script>
+</body>
+</html>

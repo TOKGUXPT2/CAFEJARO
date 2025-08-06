@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cafejaro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap" rel="stylesheet" />
+  <style>
+    /* Estilos para menú desplegable Ayuda */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropbtn {
+  background: none;
+  border: none;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  padding: 0;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #800020;
+  min-width: 180px;
+  box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+  border-radius: 6px;
+  z-index: 1000;
+  top: 120%;
+  right: 0;
+}
+
+.dropdown-content a {
+  color: white;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+  font-weight: normal;
+}
+
+.dropdown-content a:hover {
+  background-color: #5e0015;
+}
+
+.dropdown.active .dropdown-content {
+  display: block;
+}
+
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5e8d8;
+      color: #4a2e2a;
+    }
+
+    header {
+      background-color: #800020;
+      color: white;
+      padding: 1rem 0;
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: auto;
+      padding: 0 1rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .logo img {
+      height: 50px;
+      border-radius: 50%;
+    }
+
+    .nav-links a {
+      margin: 0 1rem;
+      text-decoration: none;
+      color: white;
+      font-weight: 500;
+    }
+
+    .search-bar {
+      padding: 0.5rem;
+      border-radius: 5px;
+      border: none;
+    }
+
+    .main-banner {
+      background-image: url('/img/banner-cafe.jpg');
+      background-size: cover;
+      background-position: center;
+      text-align: center;
+      color: #800020;
+      padding: 4rem 1rem;
+    }
+
+    .main-banner h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .main-banner button {
+      padding: 0.8rem 1.5rem;
+      background-color: #800020;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .social-icons {
+      margin-top: 1rem;
+    }
+
+    .social-icons a {
+      display: inline-block;
+      margin: 0 0.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      transform: scale(1.2);
+    }
+
+    .social-icons img {
+      width: 24px;
+      height: auto;
+      vertical-align: middle;
+    }
+
+    /* Estilo específico para agrandar solo la imagen de WhatsApp */
+    .whatsapp-icon {
+      width: 32px;
+      height: auto;
+    }
+
+    .categorias-title {
+      text-align: center;
+      font-size: 2rem;
+      color: #800020;
+      margin-top: 2rem;
+    }
+
+    .categorias {
+      max-width: 1200px;
+      margin: 1rem auto 2rem;
+      padding: 0 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .categoria {
+      flex: 1 1 300px;
+      background-color: #800020;
+      color: white;
+      padding: 1rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .categoria h2 {
+      margin-top: 0;
+      color: white;
+    }
+
+    .categoria img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .quienes-somos, .historia {
+      max-width: 1000px;
+      margin: 2rem auto;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      padding: 1rem;
+      background-color: #fff6ee;
+      border-radius: 10px;
+    }
+
+    .quienes-somos img, .historia img {
+      width: 45%;
+      border-radius: 10px;
+    }
+
+    .quienes-somos .texto, .historia .texto {
+      width: 55%;
+      text-align: justify;
+    }
+
+    .quienes-somos h2, .historia h2 {
+      color: #6f3e32;
+      text-align: center;
+    }
+
+    footer {
+      background-color: #2b1b14;
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 700px) {
+      .header-container {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .categorias {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .quienes-somos, .historia {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .quienes-somos img, .historia img {
+        width: 100%;
+      }
+
+      .quienes-somos .texto, .historia .texto {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="header-container">
+    <div class="logo">
+      <img src="/img/LOGOCAFE.jpg" alt="Logo CaféJaro">
+      <span>CAFÉJARO</span>
+    </div>
+    <input type="search" class="search-bar" placeholder="Buscar...">
+    <nav class="nav-links">
+  <div class="dropdown">
+    <button class="dropbtn" aria-haspopup="true" aria-expanded="false" type="button">Catálogo ▼</button>
+    <div class="dropdown-content" aria-label="submenu catálogo">
+      <a href="Catalogo.html">Nuestros Cafés</a>
+      <a href="Catalogo.html">Catálogo completo</a>
+      <a href="MasVendido.html">Más vendidos</a>
+    </div>
+  </div>
+
+  <div class="dropdown">
+    <button class="dropbtn" aria-haspopup="true" aria-expanded="false" type="button">Ofertas ▼</button>
+    <div class="dropdown-content" aria-label="submenu ofertas">
+      <a href="Error.html">Descuentos</a>
+      <a href="Error.html">Paquetes especiales</a>
+      <a href="Error.html">Ofertas del mes</a>
+    </div>
+  </div>
+
+  <div class="dropdown">
+    <button class="dropbtn" aria-haspopup="true" aria-expanded="false" type="button">Ayuda ▼</button>
+    <div class="dropdown-content" aria-label="submenu ayuda">
+      <a href="Error.html">Preguntas frecuentes</a>
+      <a href="Error.html">Problemas con mi pedido</a>
+      <a href="Error.html">Llama a un ejecutivo</a>
+    </div>
+  </div>
+</nav>
+  </div>
+</header>
+
+  
+
+<h2 class="categorias-title">CATEGORÍAS</h2>
+
+<section class="categorias">
+  <div class="categoria">
+    <h2>Café molido</h2>
+    <a href="MensajeBolsa.html">
+      <img src="/img/cafe sobre.jpg" alt="Café molido">
+    </a>
+    <p><strong>Bolsas de 1kg</strong> — Aromático y envolvente</p>
+    <p><strong>Bolsas de 500g</strong> — Producto artesanal</p>
+  </div>
+  <div class="categoria">
+    <h2>Café en grano</h2>
+    <a href="MensajeGrano.html">
+      <img src="/img/grano_cafe.jpg" alt="Café en grano">
+    </a>
+    <p><strong>Bolsas de 1kg</strong> — Café sin procesos para los puristas</p>
+    <p><strong>Bolsas de 500g</strong> — Tueste medio</p>
+  </div>
+</section>
+
+
+
+<footer>  
+  <p>SOBRE NOSOTROS | Citas | Número de atención | Términos y condiciones</p>
+  <p>&copy; Derechos de Autor Reservados de Cafejaro</p>
+</footer>
+
+<!-- Script para manejar todos los dropdowns -->
+<script>
+  document.querySelectorAll('.dropbtn').forEach(button => {
+    button.addEventListener('click', e => {
+      e.stopPropagation();
+
+      const dropdown = button.parentElement;
+      const isActive = dropdown.classList.contains('active');
+
+      // Cierra todos los dropdowns abiertos
+      document.querySelectorAll('.dropdown.active').forEach(d => {
+        d.classList.remove('active');
+        d.querySelector('.dropbtn').setAttribute('aria-expanded', 'false');
+      });
+
+      // Si el dropdown no estaba activo, abrirlo
+      if (!isActive) {
+        dropdown.classList.add('active');
+        button.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // Cierra dropdowns al hacer clic fuera
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.dropdown.active').forEach(d => {
+      d.classList.remove('active');
+      d.querySelector('.dropbtn').setAttribute('aria-expanded', 'false');
+    });
+  });
+</script>
+
+</body>
+</html>
